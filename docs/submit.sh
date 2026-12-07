@@ -21,7 +21,7 @@ Live on Celo mainnet: OlusoPot 0x1f03efbfe3e2508dec72506039850084f9b1600c, agent
  --answer "Payout wallet on Celo=0xEbE610f176ad8d109797304F09A54e9e82E30642" \
  --answer "ERC-8004 agent ID=10326" \
  --answer "Attribution tag=celo_7a9b8f9f6442" \
- --answer "Named user=Rahmat's own ajo group in Telegram (Rahmat and Queenode, with friends joining). Oluso does the collector's job: it sets up the ajo, links MiniPay wallets, draws a fair order, collects, reminds and pays out, so nobody has to hold the money or chase payments. Users and volume come from this friends-and-family group on Celo mainnet, with each member paying from their own MiniPay." \
+ --answer "Named user=Rahmat's own ajo group in Telegram (Rahmat, family and friends). Oluso does the collector's job: it sets up the ajo, links MiniPay wallets, draws a fair order, collects, reminds and pays out, so nobody has to hold the money or chase payments. Users and volume come from this friends-and-family group on Celo mainnet, with each member paying from their own MiniPay." \
  --answer "Stablecoin Corridors track details=Members pay from their own MiniPay wallets in USD₮ into OlusoPot 0x1f03efbfe3e2508dec72506039850084f9b1600c on Celo mainnet; the agent pays out from the pot. Corridor: the naira amount agreed in chat is converted to USD₮. Textile FX USD₮→cNGN swap: designed (RFQ v2, takerProof), not yet live, so there are no Textile hashes yet." \
  --answer "Founder and/or Project Handles on X=https://x.com/omowumiRahmat" \
  "${extra[@]}" \
