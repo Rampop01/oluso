@@ -13,7 +13,7 @@ Today an ajo runs on trust in one collector: collectors run away with the pot, t
 
 Live on Celo mainnet: OlusoPot 0x1f03efbfe3e2508dec72506039850084f9b1600c, agent wallet 0x7A327020a177A2C60c65B4DD4b3E4EE687112346, ERC-8004 agent 10326. Mainnet pots hold USD₮, which members already have in MiniPay. A cNGN pot with a Textile FX USD₮→cNGN swap in the Pay button is designed and is the next step. Built with Next.js (MiniPay mini app), grammY + viem (agent) and Foundry (contract: 15 tests, including fuzzing)." \
  --repoUrl "https://github.com/Rampop01/oluso" \
- --demoUrl "https://placidly-flagpole-quarterly.ngrok-free.dev" \
+ --demoUrl "https://oluso-zeta.vercel.app" \
  --logo docs/media/logo.png --screenshot docs/media/landing.png --screenshot docs/media/minipay.png \
  --answer "Agent wallet=0x7A327020a177A2C60c65B4DD4b3E4EE687112346" \
  --answer "Team contacts=Rahmat Omowumi Popoola · Telegram @Rampop01 · X @omowumiRahmat" \
