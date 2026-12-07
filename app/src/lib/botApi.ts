@@ -11,7 +11,15 @@ export async function botApi(path: string, init?: RequestInit) {
       cache: "no-store",
     });
     return Response.json(await res.json(), { status: res.status });
-  } catch {
-    return Response.json({ ok: false, error: "Oluso is offline right now. Try again in a minute." }, { status: 502 });
+  } catch (e) {
+    let host = "unset";
+    try {
+      host = new URL(process.env.BOT_API_URL ?? "").host;
+    } catch {}
+    console.error("botApi", host, e);
+    return Response.json(
+      { ok: false, error: "Oluso is offline right now. Try again in a minute.", debug: `${host}: ${String((e as Error)?.cause ?? e)}` },
+      { status: 502 },
+    );
   }
 }
