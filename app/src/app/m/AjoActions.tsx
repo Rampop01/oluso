@@ -4,7 +4,8 @@ import type { Hex } from "viem";
 import { joinPot, mintTestNaira, payRound, readPot, type ChainInfo, type PotView } from "@/lib/onchain";
 import { short } from "@/lib/chain";
 
-const naira = (units: bigint) => "₦" + Number(units / 1_000_000n).toLocaleString("en-NG");
+const fmt = (usd: boolean) => (units: bigint) =>
+  usd ? `$${(Number(units) / 1e6).toFixed(2)} USD₮` : "₦" + Number(units / 1_000_000n).toLocaleString("en-NG");
 const when = (unix: number) =>
   new Date(unix * 1000).toLocaleString("en-NG", { weekday: "short", hour: "numeric", minute: "2-digit" });
 
@@ -52,6 +53,7 @@ export function AjoActions({ info, me, potId, members, nameOf }: Props) {
   if (!v) return <div className="mt-4 h-14 animate-pulse rounded-lg bg-paper-dim" />;
 
   const testnet = info.network === "testnet";
+  const naira = fmt(!testnet);
   const short_ = v.balance < v.amount;
   let body: React.ReactNode = null;
 
@@ -86,7 +88,7 @@ export function AjoActions({ info, me, potId, members, nameOf }: Props) {
               {busy ? "Confirm in MiniPay…" : "Get test naira (testnet)"}
             </button>
           ) : short_ ? (
-            <p className="text-sm text-late">You need {naira(v.amount)} in naira to pay this round.</p>
+            <p className="text-sm text-late">You need {naira(v.amount)} in your MiniPay to pay this round.</p>
           ) : (
             <button
               className="btn btn-primary w-full"
@@ -107,7 +109,7 @@ export function AjoActions({ info, me, potId, members, nameOf }: Props) {
     <div className="mt-4 rounded-lg border border-line p-4">
       {body}
       <p className="mt-3 font-mono text-xs text-ink-50">
-        Your naira: {naira(v.balance)}
+        Your balance: {naira(v.balance)}
         {testnet && " · testnet"} · {short(me)}
       </p>
       {done && (

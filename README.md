@@ -26,7 +26,7 @@ The head no longer has to chase payments, keep a spreadsheet or move money by ha
 3. **The pot goes onchain.** The agent creates the circle in OlusoPot. Each member taps **I'm in**, which makes an onchain `join`.
 4. **A fair draw.** The agent locks the draw to a *future* block, then finalises it from that block's hash. Nobody, including the agent, can pick the order.
 5. **Rounds run themselves.** The agent calls each round in the group, reminds unpaid members halfway through, and calls `payout` when everyone has paid or the deadline has passed. Late payers drop to the back of the line.
-6. **Currency.** Contributions are in naira stablecoin (cNGN). A member who holds USD₮ in MiniPay converts it to cNGN through the **Textile FX** RFQ before paying.
+6. **Currency.** Members agree the amount in naira. On mainnet today the pot holds USD₮ at the matching rate, because that's what members already have in MiniPay. The next step is a naira pot in cNGN, with a **Textile FX** USD₮→cNGN swap built into the Pay button.
 
 Every transaction from the agent and from the mini app carries the Celo builder attribution tag `celo_7a9b8f9f6442` (ERC-8021, through `@celo/attribution-tags`).
 
@@ -65,7 +65,12 @@ A mainnet deploy refuses to run unless `NETWORK=mainnet CONFIRM_MAINNET=yes` is 
 ## Status
 
 - Full ajo cycles run on Celo Sepolia: the join, the draw, contributions, a skipper settlement and the payouts, all tagged.
-- Mainnet deployment and live rounds with real users: see the submission page for addresses and transaction hashes.
+- **Celo mainnet** (all transactions tagged `celo_7a9b8f9f6442`):
+  - OlusoPot: [`0x1f03efbfe3e2508dec72506039850084f9b1600c`](https://celoscan.io/address/0x1f03efbfe3e2508dec72506039850084f9b1600c) ([deploy tx](https://celoscan.io/tx/0x397c1b1821c4f951b896043820da2bc5cfa1d15bff3a945f10b03cd9614fac36))
+  - Agent wallet: [`0x7A327020a177A2C60c65B4DD4b3E4EE687112346`](https://celoscan.io/address/0x7A327020a177A2C60c65B4DD4b3E4EE687112346)
+  - ERC-8004 agent ID **10326** ([register tx](https://celoscan.io/tx/0x155769c031d22f410dd1f00f637c6356af7aaa160a2fbf140c24fcdca9c64cea))
+  - Mainnet pots hold **USD₮**, the balance members already have in MiniPay. The naira amount from the chat is converted at `NGN_PER_USD`.
+- **Next:** pay in cNGN by swapping USD₮→cNGN through the Textile FX RFQ before contributing. This isn't live yet; the swap path is designed but not shipped.
 
 ## Roadmap
 

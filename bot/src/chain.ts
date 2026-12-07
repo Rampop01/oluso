@@ -21,7 +21,8 @@ export const chain = NETWORK === "mainnet" ? celo : celoSepolia;
 export const explorer = NETWORK === "mainnet" ? "https://celoscan.io" : "https://celo-sepolia.blockscout.com";
 
 export function clients(privateKey: Hex) {
-  const account = privateKeyToAccount(privateKey);
+  const k = String(privateKey ?? "").trim();
+  const account = privateKeyToAccount((k.startsWith("0x") ? k : `0x${k}`) as Hex);
   const publicClient = createPublicClient({ chain, transport: http(process.env.RPC_URL) });
   const raw = createWalletClient({ account, chain, transport: http(process.env.RPC_URL) });
   // Tagged wallet: sendTransaction / writeContract append the ERC-8021 suffix.

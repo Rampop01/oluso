@@ -24,6 +24,11 @@ enum S {
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const naira = (n: number) => "₦" + n.toLocaleString("en-NG");
+// Mainnet pots hold USD₮ (what members already have in MiniPay); the naira amount is converted at NGN_PER_USD.
+const USD = NETWORK === "mainnet";
+const RATE = Number(process.env.NGN_PER_USD ?? 1500);
+const units = (ngn: number) => (USD ? BigInt(Math.round((ngn / RATE) * 1e6)) : BigInt(ngn) * 10n ** DECIMALS);
+const money = (u: bigint) => (USD ? `$${(Number(u) / 1e6).toFixed(2)} USD₮` : naira(Number(u / 10n ** DECIMALS)));
 const txLink = (hash: string, text = "view on Celo") => `<a href="${explorer}/tx/${hash}">${text}</a>`;
 const appLink = () => `${process.env.APP_URL ?? ""}/m`;
 const when = (unix: number) =>
@@ -62,7 +67,7 @@ export async function createPot(api: Api, c: Circle) {
   store.put(c);
   try {
     const members = c.members.map((m) => m.wallet!) as Hex[];
-    const amount = BigInt(c.amountNgn) * 10n ** DECIMALS;
+    const amount = units(c.amountNgn);
     const grace = BigInt(Math.min(86_400, Math.max(30, Math.floor(secs / 2))));
     const r = await write("createCircle", [TOKEN, amount, BigInt(secs), grace, c0!.account.address, members]);
     const id = parseEventLogs({ abi: olusoPotAbi, logs: r.logs, eventName: "CircleCreated" })[0].args.id;
@@ -202,18 +207,18 @@ async function step(api: Api, c: Circle) {
       const rc = await write("payout", [id]);
       const moved = parseEventLogs({ abi: olusoPotAbi, logs: rc.logs, eventName: "MovedBack" });
       const paid = parseEventLogs({ abi: olusoPotAbi, logs: rc.logs, eventName: "PaidOut" })[0];
-      const amount = Number(paid.args.amount / 10n ** DECIMALS);
+      const amount = paid.args.amount;
       const settled = parseEventLogs({ abi: olusoPotAbi, logs: rc.logs, eventName: "Settled" });
       const lines = [
         ...moved.map((m) => `↩️ ${esc(nameOf(c, m.args.member))} moved to the back (paid late or didn't pay).`),
         ...settled.map(
           (x) =>
-            `↪️ ${esc(nameOf(c, x.args.member))} skipped round ${Number(x.args.round) + 1}, so ${naira(Number(x.args.amount / 10n ** DECIMALS))} of their pot went to ${esc(nameOf(c, x.args.to))}, who was short that round.`,
+            `↪️ ${esc(nameOf(c, x.args.member))} skipped round ${Number(x.args.round) + 1}, so ${money(x.args.amount)} of their pot went to ${esc(nameOf(c, x.args.to))}, who was short that round.`,
         ),
       ];
       await api.sendMessage(
         c.chatId,
-        `💸 <b>${naira(amount)} sent to ${mention(c, paid.args.recipient)}</b> for round ${r + 1}. ${txLink(rc.transactionHash)}` +
+        `💸 <b>${money(amount)} sent to ${mention(c, paid.args.recipient)}</b> for round ${r + 1}. ${txLink(rc.transactionHash)}` +
           (lines.length ? `\n\n${lines.join("\n")}` : ""),
         { parse_mode: "HTML", link_preview_options: { is_disabled: true } },
       );
@@ -237,7 +242,7 @@ async function step(api: Api, c: Circle) {
 async function announceRound(api: Api, c: Circle, r: number, next: Hex, deadline: number) {
   await api.sendMessage(
     c.chatId,
-    `🔔 <b>Round ${r + 1} of ${c.members.length}</b>: everyone pays <b>${naira(c.amountNgn)}</b> by ${when(deadline)}.\n` +
+    `🔔 <b>Round ${r + 1} of ${c.members.length}</b>: everyone pays <b>${money(units(c.amountNgn))}</b> by ${when(deadline)}.\n` +
       `This round's pot goes to ${mention(c, next)}.\n\nPay in MiniPay: <code>${esc(appLink())}</code>`,
     { parse_mode: "HTML" },
   );
