@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f7f9fd;
+  --paper-dim: #eef3fa;
+  --card: #ffffff;
+  --line: #e3e9f2;
+  --ink: #0f1726;
+  --ink-70: rgba(15, 23, 38, 0.72);
+  --ink-50: rgba(15, 23, 38, 0.55);
+
+  --sky: #38bdf8;
+  --sky-deep: #0369a1;
+  --sky-tint: #e6f6fe;
+  --sky-glow: rgba(56, 189, 248, 0.45);
+
+  --money: #00a676;
+  --money-tint: #e3f7f0;
+  --late: #e08a00;
+  --late-tint: #fff4e0;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgba(15, 23, 38, 0.04), 0 8px 24px rgba(15, 23, 38, 0.06);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-dim: var(--paper-dim);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-70: var(--ink-70);
+  --color-ink-50: var(--ink-50);
+  --color-sky: var(--sky);
+  --color-sky-deep: var(--sky-deep);
+  --color-sky-tint: var(--sky-tint);
+  --color-money: var(--money);
+  --color-money-tint: var(--money-tint);
+  --color-late: var(--late);
+  --color-late-tint: var(--late-tint);
+  --font-sans: var(--font-plex);
+  --font-mono: var(--font-jet);
+  --radius-card: var(--radius);
+  --shadow-card: var(--shadow);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-plex), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.025em;
+}
+
+.grid-paper {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+}
+
+.label {
+  font-family: var(--font-jet), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-50);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: transform 0.1s, filter 0.15s;
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn:disabled {
+  opacity: 0.5;
+}
+.btn-primary {
+  background: var(--sky);
+  color: var(--ink);
+}
+.btn-primary:hover {
+  filter: brightness(1.05);
+}
+.btn-secondary {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-family: var(--font-jet), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.pill-paid {
+  background: var(--money-tint);
+  color: var(--money);
+}
+.pill-late {
+  background: var(--late-tint);
+  color: var(--late);
+}
+.pill-wait {
+  background: var(--paper-dim);
+  color: var(--ink-50);
+}
+.pill-turn {
+  background: var(--sky-tint);
+  color: var(--sky-deep);
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--sky);
+  box-shadow: 0 0 0 0 var(--sky-glow);
+  animation: pulse 1.8s infinite;
+}
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--sky-glow);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(56, 189, 248, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0);
+  }
+}

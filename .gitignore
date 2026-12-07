@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+bot/data/
+*.tsbuildinfo
+.next/
+node_modules/
+contracts/out/
+contracts/cache/
